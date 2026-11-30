@@ -68,6 +68,19 @@ h1{font-size:clamp(2.5rem,5vw,4.45rem);line-height:1.06;letter-spacing:-.055em;m
 .hm-pipeline-note strong{color:var(--text)}
 @media(max-width:650px){.hm-pipeline>summary{padding:15px 17px}.hm-pipeline-body{padding:12px}.hm-mermaid-render{min-width:900px}.hm-pipeline-heading{font-size:.87rem}}
 @media(prefers-reduced-motion:reduce){.hm-pipeline-chevron,.hm-pipeline>summary{transition:none}}
+
+/* Development-stage benchmark: responsive stacked bars. */
+.hm-progression-rows{display:grid;gap:17px}
+.hm-progression-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
+.hm-progression-label strong{display:block;font-size:.92rem;line-height:1.4}
+.hm-progression-label span{display:block;color:var(--text-soft);font-size:.77rem;line-height:1.45;margin-top:3px}
+.hm-progression-bar{display:flex;width:100%;height:34px;border-radius:8px;overflow:hidden;background:var(--surface-soft)}
+.hm-progression-bar span{display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.75rem;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.hm-progression-bar .seg-partial{color:#111827}
+html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
+.hm-progression-data p{font-size:.79rem;line-height:1.5;margin-top:5px}
+.hm-progression-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin:21px 0 15px;font-size:.78rem;color:var(--text-soft)}
+@media(max-width:620px){.hm-progression-results{padding:17px 12px}.hm-progression-row{grid-template-columns:minmax(0,1fr);gap:5px}.hm-progression-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.hm-progression-bar span{font-size:.65rem}}
 </style>
 <style>
 /* Stage 02.2 evidence: readable case-by-case comparison; existing charts stay Stage 02.1. */
@@ -192,10 +205,73 @@ h1{font-size:clamp(2.5rem,5vw,4.45rem);line-height:1.06;letter-spacing:-.055em;m
 <section class="section" id="development-stages" aria-labelledby="development-stages-title">
   <div class="section-head"><div><span class="eyebrow">Research progression · Stage 02.1–02.4</span><h2 id="development-stages-title">How GharMind evolved</h2><p class="section-lead">Four research questions, each motivating a targeted improvement to agent reliability.</p></div></div>
   <div class="roadmap">
-    <article class="phase"><small>02.1</small><h3>Can we improve tool execution?</h3><p>Deterministic device normalization and validation.</p></article>
-    <article class="phase"><small>02.2</small><h3>Can we improve execution honesty through prompting?</h3><p>Explicit system-prompt safeguards.</p></article>
-    <article class="phase"><small>02.3</small><h3>Can we independently verify what the LLM says?</h3><p>Claim extraction, deterministic verification and response correction.</p></article>
-    <article class="phase current"><small>02.4</small><h3>Can we improve how the LLM corrects itself?</h3><p>More explicit structured execution-evidence feedback.</p></article>
+    <article class="phase"><small>02.1</small><h3>Can we improve tool execution?</h3><p>Fix device-name spelling differences and check that a device supports the requested action before executing it.</p></article>
+    <article class="phase"><small>02.2</small><h3>Can we improve execution honesty through prompting?</h3><p>Tell the model to report what actually happened, avoid claiming false success and refuse unsupported or conflicting requests.</p></article>
+    <article class="phase"><small>02.3</small><h3>Can we independently verify what the LLM says?</h3><p>Use a small second model to extract claims, check them against real tool results in Python, and correct unsupported answers.</p></article>
+    <article class="phase current"><small>02.4</small><h3>Can we improve how the LLM corrects itself?</h3><p>Give the main model clearer evidence and instructions to rewrite an incorrect answer without running any more tools.</p></article>
+  </div>
+  <div class="card hm-progression-results" style="margin-top:16px" aria-labelledby="progression-results-title">
+    <h3 id="progression-results-title" style="font-size:1.16rem">Overall benchmark results</h3>
+    <p class="small-note" style="margin-bottom:20px">Same 100 scenarios (120 user turns) in each evaluated stage.</p>
+    <div class="hm-progression-rows">
+      <div class="hm-progression-row">
+        <div class="hm-progression-label"><strong>Stage 02</strong><span>Baseline tool-calling agent</span></div>
+        <div class="hm-progression-data">
+          <div class="hm-progression-bar" role="img" aria-label="Stage 02: 52 pass, 12 partial success, 36 fail out of 100">
+            <span class="seg-pass" style="width:52%" aria-hidden="true">52%</span>
+            <span class="seg-partial" style="width:12%" aria-hidden="true">12%</span>
+            <span class="seg-fail" style="width:36%" aria-hidden="true">36%</span>
+          </div>
+          <p>Starting point: the model calls tools, but many requests fail.</p>
+        </div>
+      </div>
+      <div class="hm-progression-row">
+        <div class="hm-progression-label"><strong>Stage 02.1</strong><span>Better tool execution</span></div>
+        <div class="hm-progression-data">
+          <div class="hm-progression-bar" role="img" aria-label="Stage 02.1: 73 pass, 7 partial success, 20 fail out of 100">
+            <span class="seg-pass" style="width:73%" aria-hidden="true">73%</span>
+            <span class="seg-partial" style="width:7%" aria-hidden="true">7%</span>
+            <span class="seg-fail" style="width:20%" aria-hidden="true">20%</span>
+          </div>
+          <p>21 more full passes; fewer failures after fixing device names and checking inputs.</p>
+        </div>
+      </div>
+      <div class="hm-progression-row">
+        <div class="hm-progression-label"><strong>Stage 02.2</strong><span>More honest answers</span></div>
+        <div class="hm-progression-data">
+          <div class="hm-progression-bar" role="img" aria-label="Stage 02.2: 73 pass, 16 partial success, 11 fail out of 100">
+            <span class="seg-pass" style="width:73%" aria-hidden="true">73%</span>
+            <span class="seg-partial" style="width:16%" aria-hidden="true">16%</span>
+            <span class="seg-fail" style="width:11%" aria-hidden="true">11%</span>
+          </div>
+          <p>9 fewer failures; full passes remain unchanged after adding prompt rules.</p>
+        </div>
+      </div>
+      <div class="hm-progression-row">
+        <div class="hm-progression-label"><strong>Stage 02.3</strong><span>Checking the model's claims</span></div>
+        <div class="hm-progression-data">
+          <div class="hm-progression-bar" role="img" aria-label="Stage 02.3: 75 pass, 15 partial success, 10 fail out of 100">
+            <span class="seg-pass" style="width:75%" aria-hidden="true">75%</span>
+            <span class="seg-partial" style="width:15%" aria-hidden="true">15%</span>
+            <span class="seg-fail" style="width:10%" aria-hidden="true">10%</span>
+          </div>
+          <p>2 more full passes; answers are checked against actual tool results.</p>
+        </div>
+      </div>
+      <div class="hm-progression-row">
+        <div class="hm-progression-label"><strong>Stage 02.4</strong><span>Better correction feedback</span></div>
+        <div class="hm-progression-data">
+          <div class="hm-progression-bar" role="img" aria-label="Stage 02.4: 76 pass, 17 partial success, 7 fail out of 100">
+            <span class="seg-pass" style="width:76%" aria-hidden="true">76%</span>
+            <span class="seg-partial" style="width:17%" aria-hidden="true">17%</span>
+            <span class="seg-fail" style="width:7%" aria-hidden="true">7%</span>
+          </div>
+          <p>1 more full pass and 3 fewer failures; clearer evidence guides a single correction attempt.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hm-progression-legend"><span><i class="dot pass"></i>Pass</span><span><i class="dot partial"></i>Partial success</span><span><i class="dot fail"></i>Fail</span></div>
+    <p class="small-note">Pass, partial and fail are qualitative scenario judgments, not classification accuracy. Results are from individual runs; small differences are not statistically established.</p>
   </div>
 </section>
 
