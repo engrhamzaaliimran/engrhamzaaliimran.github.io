@@ -275,6 +275,13 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
   </div>
 </section>
 
+<div class="card" style="margin-top:16px" aria-labelledby="stage-025-title">
+  <span class="eyebrow">Stage 02.5 · 1 December 2026 · Diagnostic ablation</span>
+  <h3 id="stage-025-title" style="font-size:1.16rem">Can one model handle all three roles?</h3>
+  <p>Reusing Qwen3 1.7B for claim extraction, execution and correction instead of a separate 0.6B extractor reduced nominal distinct parameters from 2.3B to 1.7B, but fallbacks increased from <strong>8 to 15</strong> across 120 turns, and recorded runtime increased by <strong>30.2%</strong>. Final-state checks remained 98/100. Actual RAM savings were not measured.</p>
+  <p class="small-note">Stage 02.4 remains the reference configuration. Separate runs; no new qualitative pass/partial/fail scoring. <a href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/stage_02_5_evaluation_report.md">Experiment report</a>.</p>
+</div>
+
 <section class="section hm-benchmark" id="model-benchmark" aria-labelledby="model-benchmark-title">
   <div class="section-head"><div class="mb-intro">
     <span class="eyebrow">Stage 02.2 · Cross-model evaluation · 20 October 2026</span>
