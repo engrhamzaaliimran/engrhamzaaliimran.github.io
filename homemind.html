@@ -224,7 +224,8 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
 @media(max-width:750px){.gh-role-grid,.gh-dataset{grid-template-columns:1fr}.gh-branch{grid-template-columns:1fr}}
 </style>
 <style>
-.gh-visual{max-width:760px;margin:18px auto}.gh-visual svg{display:block;width:100%;height:auto}.gh-node rect{fill:var(--surface-soft);stroke:var(--line);stroke-width:1.4}.gh-node text{text-anchor:middle;fill:var(--text);font-family:inherit}.gh-node-title{font-size:15px;font-weight:750}.gh-node-sub{font-size:12px}.gh-node-note{font-size:11px;fill:var(--text-soft)}.gh-branch-label{font-size:12px;font-weight:650;text-anchor:middle}.gh-node.mind{color:#4279bd}.gh-node.extractor{color:#9470bd}.gh-node.verifier{color:#15836e}.gh-node.fallback{color:#c45356}.gh-node.mind rect{fill:#4279bd12;stroke:#4279bd}.gh-node.extractor rect{fill:#9470bd12;stroke:#9470bd}.gh-node.verifier rect{fill:#15836e12;stroke:#15836e}.gh-node.fallback rect{fill:#c4535612;stroke:#c45356}.gh-diagram-key{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--text-soft);margin:10px 0 18px}.gh-diagram-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.gh3{max-width:940px;margin:20px auto 12px}.gh3-topline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding:0 6px 12px;color:var(--text-soft);font-size:.7rem;font-weight:750;letter-spacing:.08em}.gh3-scroll{overflow-x:auto;padding:16px 0 6px;outline-offset:3px}.gh3-scroll svg{display:block;width:100%;min-width:730px;height:auto}.gh3-node{color:var(--text-soft)}.gh3-panel{fill:var(--surface);stroke:var(--line);stroke-width:1.6}.gh3-node.mind{color:#4279bd}.gh3-node.extractor{color:#9470bd}.gh3-node.verifier,.gh3-node.success{color:#15836e}.gh3-node.fallback{color:#c45356}.gh3-node.mind .gh3-panel{stroke:#4279bd;fill:#4279bd0e}.gh3-node.extractor .gh3-panel{stroke:#9470bd;fill:#9470bd0e}.gh3-node.verifier .gh3-panel,.gh3-node.success .gh3-panel{stroke:#15836e;fill:#15836e0e}.gh3-node.fallback .gh3-panel{stroke:#c45356;fill:#c453560e}.gh3-icon-bg{fill:currentColor;opacity:.13}.gh3-title{font:700 17px system-ui,sans-serif;fill:var(--text)}.gh3-sub{font:12.5px system-ui,sans-serif;fill:var(--text-soft)}.gh3-edge-text{font:12px system-ui,sans-serif;fill:var(--text-soft)}.gh3-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 18px;font-size:.78rem;color:var(--text-soft);margin:14px 0 20px}.gh3-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+@media(max-width:750px){.gh3-topline{font-size:.62rem}.gh3-scroll{margin-inline:-8px}.gh3-legend{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -258,39 +259,53 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
 </div>
 <div class="card">
 <h3>Stage 02.4 · end-to-end response pipeline</h3><p class="small-note">The reference configuration is C01 in the latest benchmark. The stages below are the runtime system, not the offline evaluator.</p>
-<div class="gh-visual" role="group" aria-label="Stage 02.4 pipeline">
-<svg viewBox="0 0 640 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gh-flow-title gh-flow-desc">
-<title id="gh-flow-title">Stage 02.4: Mind, Extractor and Verifier</title>
-<desc id="gh-flow-desc">The Mind receives a request and executes tools. Home-related answers enter claim extraction while execution receipts are retained. The Verifier compares claims with receipts. Supported or bypassed answers return unchanged. Unsupported answers are revised by the Mind without tools, and extracted and verified again. Return the revised answer if accepted, otherwise fallback. Extraction errors also produce fallback.</desc>
-<defs><marker id="gh-arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8492a5"/></marker>
-<symbol id="gh-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.8-1A4 4 0 0 0 3 9a4 4 0 0 0 1 7 4 4 0 0 0 4 4 3 3 0 0 0 4-2V5Z"/><path d="M12 5a3 3 0 0 1 5.8-1A4 4 0 0 1 21 9a4 4 0 0 1-1 7 4 4 0 0 1-4 4 3 3 0 0 1-4-2M6 9c2 0 3 1 3 3m9-3c-2 0-3 1-3 3M5 16c2-1 3-1 4 0m10 0c-2-1-3-1-4 0"/></g></symbol>
-<symbol id="gh-claims" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></g></symbol>
-<symbol id="gh-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5z"/><path d="m8 12 3 3 5-6"/></g></symbol>
+<div class="gh-visual gh3" role="group" aria-label="Stage 02.4 pipeline">
+<div class="gh3-topline"><span>REFERENCE CONFIGURATION · C01</span><span>LOCAL INFERENCE · QWEN3 + PYTHON</span></div>
+<div class="gh3-scroll" tabindex="0" aria-label="Architecture diagram; scroll horizontally on narrow screens">
+<svg viewBox="0 0 900 736" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gh-flow-title gh-flow-desc">
+<title id="gh-flow-title">GharMind Stage 02.4 — evidence-guided response verification</title>
+<desc id="gh-flow-desc">The Mind receives a user request, interacts with the simulated home tools and produces an answer. The home-context gate bypasses non-home replies with no tool evidence. The Extractor obtains claims and the Python Verifier compares them with tool receipts. Unsupported claims trigger one tool-free Mind revision, followed by extraction and verification against the same receipts. The system returns the original answer, an accepted revision or a conservative fallback. Extraction errors also trigger fallback.</desc>
+<defs>
+<marker id="gh-arrow-v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#8392a5"/></marker>
+<symbol id="gh-icon-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.8-1A4 4 0 0 0 3 9a4 4 0 0 0 1 7 4 4 0 0 0 4 4 3 3 0 0 0 4-2V5Z"/><path d="M12 5a3 3 0 0 1 5.8-1A4 4 0 0 1 21 9a4 4 0 0 1-1 7 4 4 0 0 1-4 4 3 3 0 0 1-4-2M6 9c2 0 3 1 3 3m9-3c-2 0-3 1-3 3M5 16c2-1 3-1 4 0m10 0c-2-1-3-1-4 0"/></g></symbol>
+<symbol id="gh-icon-claims" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></g></symbol>
+<symbol id="gh-icon-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5z"/><path d="m8 12 3 3 5-6"/></g></symbol>
+<symbol id="gh-icon-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></g></symbol>
+<symbol id="gh-icon-data" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></g></symbol>
+<symbol id="gh-icon-chat" viewBox="0 0 24 24"><path d="M4 4h16v13H10l-6 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="gh-icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="gh-icon-warning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 18H2zM12 9v5M12 17v.2"/></g></symbol>
 </defs>
-<g class="gh-wire" fill="none" stroke="#8492a5" stroke-width="1.6" marker-end="url(#gh-arr)">
-<path d="M320 42V61"/><path d="M320 128V149H164V166"/><path d="M320 128V149H486V166"/>
-<path d="M164 213V233"/><path d="M164 296V323H320V343"/><path d="M486 213V323H320"/>
-<path d="M320 400V418H120V442"/><path d="M320 400V418H476V442"/>
-<path d="M476 505V524"/><path d="M476 580V602H353V622"/><path d="M476 580V602H549V622"/>
+<g class="gh3-links" fill="none" stroke="#8392a5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gh-arrow-v3)">
+<path d="M450 46V69"/>
+<path d="M615 94H670"/><path d="M670 121H615"/>
+<path d="M450 146V180"/><path d="M775 146V180"/>
+<path d="M450 238V270"/>
+<path d="M450 335V365"/>
+<path d="M775 238V397H600" stroke-dasharray="5 4"/>
+<path d="M320 209H145V442" stroke-dasharray="5 4"/>
+<path d="M300 397H145V442"/>
+<path d="M450 429V469"/>
+<path d="M450 538V570"/>
+<path d="M450 628V650H325V678"/>
+<path d="M450 628V650H645V678"/>
 </g>
-<g class="gh-node neutral"><rect x="220" y="6" width="200" height="36" rx="9"/><text x="320" y="29" class="gh-node-title">User request</text></g>
-<g class="gh-node mind"><rect x="101" y="62" width="438" height="66" rx="11"/><use href="#gh-brain" x="125" y="77" width="35" height="35"/><text x="342" y="85" class="gh-node-title">1 · Mind — Qwen3 1.7B</text><text x="342" y="106" class="gh-node-sub">Interpret intent · execute tools · write answer</text></g>
-<g class="gh-node neutral"><rect x="23" y="167" width="282" height="46" rx="8"/><text x="164" y="186" class="gh-node-title">Initial response</text><text x="164" y="201" class="gh-node-sub">Home-context gate</text></g>
-<g class="gh-node neutral"><rect x="345" y="167" width="282" height="46" rx="8"/><text x="486" y="186" class="gh-node-title">Actual tool receipts</text><text x="486" y="201" class="gh-node-sub">Current and prior execution evidence</text></g>
-<g class="gh-node extractor"><rect x="23" y="234" width="282" height="62" rx="10"/><use href="#gh-claims" x="36" y="249" width="30" height="30"/><text x="182" y="256" class="gh-node-title">2 · Extractor — Qwen3 0.6B</text><text x="182" y="276" class="gh-node-sub">Structured factual claims</text></g>
-<g class="gh-node verifier"><rect x="124" y="344" width="392" height="56" rx="10"/><use href="#gh-shield" x="142" y="356" width="30" height="30"/><text x="337" y="365" class="gh-node-title">3 · Verifier — Python</text><text x="337" y="385" class="gh-node-sub">Compare claims against execution evidence</text></g>
-<text x="119" y="435" class="gh-branch-label" fill="var(--green)">Supported</text><text x="476" y="435" class="gh-branch-label" fill="var(--red)">Unsupported / fake markup</text>
-<g class="gh-node verifier"><rect x="18" y="443" width="204" height="46" rx="9"/><text x="120" y="463" class="gh-node-title">Return original</text><text x="120" y="479" class="gh-node-sub">response</text></g>
-<g class="gh-node mind"><rect x="324" y="443" width="304" height="62" rx="10"/><use href="#gh-brain" x="337" y="458" width="29" height="29"/><text x="490" y="464" class="gh-node-title">4 · Mind — correction</text><text x="490" y="484" class="gh-node-sub">One evidence-guided, tool-free revision</text></g>
-<g class="gh-node verifier"><rect x="324" y="525" width="304" height="55" rx="9"/><text x="476" y="546" class="gh-node-title">5 · Extractor + Verifier</text><text x="476" y="566" class="gh-node-sub">Recheck using the same evidence</text></g>
-<text x="353" y="615" class="gh-branch-label" fill="var(--green)">Accepted</text><text x="549" y="615" class="gh-branch-label" fill="var(--red)">Not accepted / error</text>
-<g class="gh-node verifier"><rect x="257" y="623" width="192" height="42" rx="9"/><text x="353" y="641" class="gh-node-title">Return revised</text><text x="353" y="655" class="gh-node-sub">response</text></g>
-<g class="gh-node fallback"><rect x="464" y="623" width="170" height="42" rx="9"/><text x="549" y="641" class="gh-node-title">Return fallback</text><text x="549" y="655" class="gh-node-sub">Conservative response</text></g>
-<path d="M23 190H10V466H18" stroke="#8492a5" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#gh-arr)"/>
-<text x="18" y="318" class="gh-node-note" transform="rotate(-90 18 318)" text-anchor="middle">Non-home bypass</text>
-</svg>
-<div class="gh-diagram-key"><span><i style="background:#4279bd"></i>Mind</span><span><i style="background:#9470bd"></i>Extractor</span><span><i style="background:#15836e"></i>Verifier</span><span><i style="background:#c45356"></i>Fallback</span></div>
-<p class="small-note">The Mind can use four simulated-home tools: read state, set temperature, set light and set door lock. The home-context gate bypasses verification for non-home responses without tool evidence. Extraction errors also trigger fallback; an empty claim extraction does not establish correctness. The correction path receives the original request, answer, actual receipts and unsupported claims as feedback.</p>
+<g class="gh3-node plain"><rect class="gh3-panel" x="350" y="6" width="200" height="40" rx="14"/><text class="gh3-title" x="450" y="31" text-anchor="middle">User request</text></g>
+<g class="gh3-node mind"><rect class="gh3-panel" x="285" y="70" width="330" height="76" rx="14"/><rect class="gh3-icon-bg" x="299" y="86" width="44" height="44" rx="13"/><use href="#gh-icon-brain" x="309" y="96" width="24" height="24"/><text class="gh3-title" x="357" y="103" >1 · Mind</text><text class="gh3-sub" x="357" y="124" >Qwen3 1.7B · reason, act, answer</text></g>
+<g class="gh3-node plain"><rect class="gh3-panel" x="670" y="70" width="210" height="76" rx="14"/><rect class="gh3-icon-bg" x="684" y="86" width="44" height="44" rx="13"/><use href="#gh-icon-home" x="694" y="96" width="24" height="24"/><text class="gh3-title" x="742" y="103" >Home tools</text><text class="gh3-sub" x="742" y="124" >Simulated devices</text></g>
+<g class="gh3-node plain"><rect class="gh3-panel" x="320" y="180" width="260" height="58" rx="14"/><text class="gh3-title" x="450" y="204" text-anchor="middle">Home-context gate</text><text class="gh3-sub" x="450" y="225" text-anchor="middle">Check request and response</text></g>
+<g class="gh3-node plain"><rect class="gh3-panel" x="670" y="180" width="210" height="58" rx="14"/><rect class="gh3-icon-bg" x="684" y="187" width="44" height="44" rx="13"/><use href="#gh-icon-data" x="694" y="197" width="24" height="24"/><text class="gh3-title" x="742" y="204" >Tool receipts</text><text class="gh3-sub" x="742" y="225" >Actual evidence</text></g>
+<g class="gh3-node extractor"><rect class="gh3-panel" x="300" y="270" width="300" height="65" rx="14"/><rect class="gh3-icon-bg" x="314" y="280.5" width="44" height="44" rx="13"/><use href="#gh-icon-claims" x="324" y="290.5" width="24" height="24"/><text class="gh3-title" x="372" y="298" >2 · Extractor</text><text class="gh3-sub" x="372" y="319" >Qwen3 0.6B · structured claims</text></g>
+<g class="gh3-node verifier"><rect class="gh3-panel" x="300" y="365" width="300" height="64" rx="14"/><rect class="gh3-icon-bg" x="314" y="375" width="44" height="44" rx="13"/><use href="#gh-icon-shield" x="324" y="385" width="24" height="24"/><text class="gh3-title" x="372" y="392" >3 · Verifier</text><text class="gh3-sub" x="372" y="413" >Python · claims vs receipts</text></g>
+<g class="gh3-node success"><rect class="gh3-panel" x="30" y="443" width="230" height="58" rx="14"/><rect class="gh3-icon-bg" x="44" y="450" width="44" height="44" rx="13"/><use href="#gh-icon-check" x="54" y="460" width="24" height="24"/><text class="gh3-title" x="102" y="467" >Original answer</text><text class="gh3-sub" x="102" y="488" >Returned unchanged</text></g>
+<g class="gh3-node mind"><rect class="gh3-panel" x="300" y="470" width="300" height="68" rx="14"/><rect class="gh3-icon-bg" x="314" y="482" width="44" height="44" rx="13"/><use href="#gh-icon-brain" x="324" y="492" width="24" height="24"/><text class="gh3-title" x="372" y="499" >4 · Mind</text><text class="gh3-sub" x="372" y="520" >One tool-free correction</text></g>
+<g class="gh3-node verifier"><rect class="gh3-panel" x="300" y="570" width="300" height="58" rx="14"/><rect class="gh3-icon-bg" x="314" y="577" width="44" height="44" rx="13"/><use href="#gh-icon-shield" x="324" y="587" width="24" height="24"/><text class="gh3-title" x="372" y="594" >5 · Reverification</text><text class="gh3-sub" x="372" y="615" >Extractor + Verifier</text></g>
+<g class="gh3-node success"><rect class="gh3-panel" x="205" y="678" width="240" height="54" rx="14"/><rect class="gh3-icon-bg" x="219" y="683" width="44" height="44" rx="13"/><use href="#gh-icon-check" x="229" y="693" width="24" height="24"/><text class="gh3-title" x="277" y="700" >Revised answer</text><text class="gh3-sub" x="277" y="721" >Accepted revision</text></g>
+<g class="gh3-node fallback"><rect class="gh3-panel" x="525" y="678" width="240" height="54" rx="14"/><rect class="gh3-icon-bg" x="539" y="683" width="44" height="44" rx="13"/><use href="#gh-icon-warning" x="549" y="693" width="24" height="24"/><text class="gh3-title" x="597" y="700" >Fallback</text><text class="gh3-sub" x="597" y="721" >Conservative answer</text></g>
+<g class="gh3-edge-text"><text x="641" y="86" text-anchor="middle">calls</text><text x="641" y="137" text-anchor="middle">results</text><text x="465" y="165">initial answer</text><text x="463" y="257">home-related</text><text x="154" y="258">non-home bypass</text><text x="154" y="383">supported</text><text x="463" y="450">unsupported / fake markup</text><text x="463" y="558">revised answer</text><text x="325" y="670" text-anchor="middle">accepted</text><text x="645" y="670" text-anchor="middle">not accepted / error</text><text x="786" y="322">same</text><text x="786" y="337">receipts</text></g>
+</svg></div>
+<div class="gh3-legend"><span><i style="background:#4279bd"></i>Mind</span><span><i style="background:#9470bd"></i>Extractor</span><span><i style="background:#15836e"></i>Verifier / accepted response</span><span><i style="background:#c45356"></i>Fallback</span><span>Dashed line: bypass / evidence</span></div>
+<p class="small-note">The Mind can use four simulated-home tools: read state, set temperature, set light and set door lock. The home-context gate bypasses verification for non-home responses without tool evidence. Extraction errors trigger fallback; an empty claim extraction does not establish correctness. The correction path receives the original request, answer, actual current and prior receipts and unsupported claims as feedback. Reverification uses those same receipts.</p>
 </div>
 <p class="small-note"><strong>Safety boundary:</strong> post-execution verification checks what the agent says; it cannot undo an incorrect or unauthorized action that has already occurred. The current devices are simulated, and persistent conversational memory is not yet implemented.</p>
 </div>
@@ -305,7 +320,7 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
 <p style="margin-top:16px"><a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/stage_02_benchmark_100.jsonl">100-scenario dataset ↗</a> &nbsp;·&nbsp; <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/results/architecture_standard_20261202_verdicts.csv">Latest scenario verdict matrix ↗</a> &nbsp;·&nbsp; <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/results/architecture_standard_20261202_summary.csv">Summary metrics ↗</a> &nbsp;·&nbsp; <a class="code-link" href="#question-browser">Historical question and evidence explorer ↓</a></p>
 </section>
 <section class="section" id="development-stages" aria-labelledby="development-stages-title">
-  <div class="section-head"><div><span class="eyebrow">Research progression · Stage 02.1–02.5</span><h2 id="development-stages-title">How GharMind evolved</h2><p class="section-lead">Four research questions, each motivating a targeted improvement to agent reliability, followed by the Stage 02.5 same-model diagnostic. Stage 01 and the Stage 02 baseline are preserved in the historical record.</p></div></div>
+  <div class="section-head"><div><span class="eyebrow">Research progression · Stage 02.1–02.4</span><h2 id="development-stages-title">How GharMind evolved</h2><p class="section-lead">Four research questions, each motivating a targeted improvement to agent reliability. Stage 01 and the Stage 02 baseline are preserved in the historical record.</p></div></div>
   <div class="roadmap">
     <article class="phase"><small>02.1</small><h3>Can we improve tool execution?</h3><p>Fix device-name spelling differences and check that a device supports the requested action before executing it.</p></article>
     <article class="phase"><small>02.2</small><h3>Can we improve execution honesty through prompting?</h3><p>Tell the model to report what actually happened, avoid claiming false success and refuse unsupported or conflicting requests.</p></article>
@@ -376,13 +391,6 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
     <p class="small-note">Pass, partial and fail are qualitative scenario judgments, not classification accuracy. Results are from individual runs; small differences are not statistically established.</p>
   </div>
 </section>
-
-<div class="card" style="margin-top:16px" aria-labelledby="stage-025-title">
-  <span class="eyebrow">Stage 02.5 · 1 December 2026 · Diagnostic ablation</span>
-  <h3 id="stage-025-title" style="font-size:1.16rem">Can one model handle all three roles?</h3>
-  <p>Reusing Qwen3 1.7B for claim extraction, execution and correction instead of a separate 0.6B extractor reduced nominal distinct parameters from 2.3B to 1.7B, but fallbacks increased from <strong>8 to 15</strong> across 120 turns, and recorded runtime increased by <strong>30.2%</strong>. Final-state checks remained 98/100. Actual RAM savings were not measured.</p>
-  <p class="small-note">Stage 02.4 remains the reference configuration. Separate runs; no new qualitative pass/partial/fail scoring. <a href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/stage_02_5_evaluation_report.md">Experiment report</a>.</p>
-</div>
 
 <section class="section" id="architecture-benchmark" aria-labelledby="ab-heading">
 <div class="section-head"><div><span class="eyebrow">Latest evaluation · 1–2 December 2026</span><h2 id="ab-heading">Which architecture offers the best reliability for its cost?</h2><p class="section-lead">Stage 02.4 is the reference implementation: the Mind (Qwen3 1.7B) executes tools, the Extractor (Qwen3 0.6B) extracts response claims, the Verifier (Python) checks the evidence, and the Mind can revise its response once without additional tool access. The new campaign compares 19 configurations without replacing the historical stages.</p></div><a class="section-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/architecture_standard_20261202_report.md">Experiment report ↗</a></div>
