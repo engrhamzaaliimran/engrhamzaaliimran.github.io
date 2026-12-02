@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="GharMind: Stage 02.4 evidence-guided self-correction with Qwen3 1.7B, a 0.6B claim extractor, Python verification, and a reproducible 100-scenario evaluation.">
+<meta name="description" content="GharMind: Stage 02.4 evidence-guided self-correction and the latest 19-configuration evaluation of reliability, CPU latency and model storage.">
 <meta name="theme-color" content="#f7f8fb">
 <title>GharMind — Agentic Smart-Home AI | Evaluation & Research Progress</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -178,6 +178,39 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
 @media(max-width:850px){#categories .hm-category{grid-template-columns:180px minmax(0,1fr) 75px;gap:11px}#categories .hm-compare-line{grid-template-columns:85px minmax(0,1fr) 40px;gap:7px}#categories .hm-version-label{font-size:.66rem}}
 @media(max-width:620px){#categories .hm-category{grid-template-columns:minmax(0,1fr) auto;gap:11px}#categories .hm-cat-compare{grid-column:1/-1;grid-row:2}#categories .hm-cat-pct{grid-column:2;grid-row:1}#categories .hm-compare-line{grid-template-columns:94px minmax(0,1fr) 46px;gap:9px}}
 </style>
+<style>
+#architecture-benchmark .ab-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+#architecture-benchmark .ab-groups .card{padding:18px;box-shadow:none;border-top:4px solid var(--group)}
+#architecture-benchmark .ab-groups p{font-size:.84rem;margin:8px 0 0;line-height:1.55}
+.ab-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:18px 0}
+.ab-controls label{font-size:.77rem;font-weight:650;color:var(--text-soft);display:flex;flex-direction:column;gap:5px;flex:1;min-width:145px}
+.ab-controls select,.ab-controls button{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;padding:9px}
+.ab-checks{display:flex;flex-wrap:wrap;gap:14px;font-size:.84rem;margin:8px 0 18px}
+.ab-checks label{display:flex;align-items:center;gap:5px}
+.ab-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.ab-kpis .perf-cell strong{font-size:clamp(1.3rem,3vw,2rem)}
+.ab-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.ab-chart{min-width:0;padding:16px;box-shadow:none;position:relative}
+.ab-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ab-chart svg text{font:11px system-ui,sans-serif;fill:var(--text-soft)}
+.ab-chart svg .ab-point{cursor:pointer;outline:none}
+.ab-chart svg .ab-point:focus circle,.ab-chart svg .ab-point:hover circle{stroke:var(--text);stroke-width:2}
+.ab-key{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--text-soft)}
+.ab-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.ab-results{display:grid;gap:7px;margin:15px 0}
+.ab-row{display:grid;grid-template-columns:minmax(145px,1.3fr) minmax(160px,3fr) minmax(120px,1fr);align-items:center;gap:14px;border:1px solid transparent;border-radius:10px;padding:8px;background:transparent;color:var(--text);text-align:left;font:inherit;width:100%;cursor:pointer}
+.ab-row:hover,.ab-row[aria-pressed=true]{border-color:var(--line);background:var(--surface-soft)}
+.ab-row small{display:block;color:var(--text-soft)}
+.ab-bar{display:flex;height:23px;border-radius:5px;overflow:hidden;background:var(--surface-soft)}
+.ab-bar span{display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-size:11px;font-weight:700}
+.ab-pass{background:#15836e}.ab-partial{background:#b47c29}.ab-fail{background:#c45356}
+.ab-numbers{font-size:.76rem;text-align:right;font-variant-numeric:tabular-nums}
+.ab-reference{border:1px dashed var(--line);border-radius:10px;margin:14px 0;padding:12px}
+.ab-tooltip{min-height:44px;background:var(--surface-soft);border-radius:8px;padding:10px;font-size:.82rem;margin-top:8px;color:var(--text-soft)}
+.ab-table-wrap{overflow:auto}.ab-table{width:100%;border-collapse:collapse;font-size:.8rem;white-space:nowrap}.ab-table td,.ab-table th{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right}.ab-table td:first-child,.ab-table th:first-child{text-align:left}
+@media(max-width:850px){#architecture-benchmark .ab-groups,.ab-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#architecture-benchmark .ab-groups,.ab-charts{grid-template-columns:1fr}.ab-row{grid-template-columns:1fr auto;gap:6px}.ab-row .ab-bar{grid-row:2;grid-column:1/-1}.ab-row .ab-numbers{grid-column:2;grid-row:1}.ab-controls label{min-width:125px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -186,21 +219,53 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
 <nav class="desktop-nav" aria-label="Portfolio navigation"><a href="https://engrhamzaaliimran.github.io/index.html#research">Research</a><a href="https://engrhamzaaliimran.github.io/index.html#publications">Publications</a><a href="https://engrhamzaaliimran.github.io/index.html#experience">Experience</a><a class="active" href="https://engrhamzaaliimran.github.io/index.html#practice-projects">Projects</a><a href="https://engrhamzaaliimran.github.io/events.html">Events</a><a href="https://engrhamzaaliimran.github.io/index.html#about">About</a></nav>
 <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle colour theme"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
 </div></header>
-<nav class="project-nav" aria-label="GharMind sections"><div class="shell project-nav-inner"><span class="project-title">GharMind</span><div class="project-links"><a href="#overview">Overview</a><a href="#model-benchmark">Models</a><a href="#stage-02-4">Self-correction</a><a href="#evaluation">Evaluation</a><a href="#categories">Categories</a><a href="#question-browser">100 questions</a><a href="#stage-02-2-cases">Improvements</a><a href="#roadmap">Roadmap</a><a href="#methods">Methods</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/engrhamzaaliimran/HomeMind">GitHub ↗</a></div></div></nav>
+<nav class="project-nav" aria-label="GharMind sections"><div class="shell project-nav-inner"><span class="project-title">GharMind</span><div class="project-links"><a href="#overview">Overview</a><a href="#architecture-benchmark">Latest benchmark</a><a href="#development-stages">Stages</a><a href="#model-benchmark">Models</a><a href="#stage-02-4">Self-correction</a><a href="#evaluation">Evaluation</a><a href="#categories">Categories</a><a href="#question-browser">100 questions</a><a href="#stage-02-2-cases">Improvements</a><a href="#roadmap">Roadmap</a><a href="#methods">Methods</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/engrhamzaaliimran/HomeMind">GitHub ↗</a></div></div></nav>
 <main id="main">
 <section class="hm-hero" id="overview"><div class="shell"><div class="hero-main">
-<div><span class="eyebrow">Independent AI engineering project · Stage 02.4 evidence-guided self-correction evaluated</span>
+<div><span class="eyebrow">Independent AI engineering project · Latest evaluation: 19 architectures</span>
 <h1>GharMind <span style="color:var(--primary)">/</span> an agentic smart-home assistant</h1>
 <p id="naming-history" class="small-note" style="margin:0 0 16px"><a href="https://github.com/engrhamzaaliimran/HomeMind#naming-history" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700">Previously HomeMind ↗</a> — renamed to distinguish this independent research project from existing projects. URLs remain unchanged for continuity.</p>
-<p class="hero-lead">Building a local, small-model assistant that translates natural-language requests into safe, verifiable simulated smart-home actions. Stage 02.1 improved tool execution through Python validation; Stage 02.2 tested execution-honesty prompting. Stage 02.4 investigates evidence-guided self-correction: after a claim fails verification, the main Qwen3 1.7B model receives structured execution receipts and revises its answer without additional tool access. Qwen3 0.6B extracts claims and Python validates them in both passes.</p>
-<p class="hero-model-note"><strong>Larger does not always mean better:</strong> the 1.7B configuration outperformed the tested 4B run, although the 4B output limit was a major confound. <a href="#model-benchmark">See model benchmarks →</a></p>
-<div class="button-row"><a class="button button-primary" href="#evaluation">Explore evaluation ↓</a><a class="button button-secondary" href="#question-browser">Browse all 100 questions</a></div>
+<p class="hero-lead">Building and evaluating a local agentic AI system for reliable simulated smart-home control. Stage 02.4 combines a Qwen3 1.7B mind, a 0.6B claim extractor and deterministic Python verification with evidence-guided, tool-free self-correction. The latest evaluation compares 19 variants of single-model and hybrid architectures to understand the trade-offs between response correctness, latency and model storage.</p>
+<p class="hero-model-note"><strong>Latest finding:</strong> C01 reaches 79% full passes at 2.98 s mean latency; A03 reaches 89% at 8.87 s. Both use the engineered GharMind tool layer. <a href="#architecture-benchmark">Explore the trade-offs →</a></p>
+<div class="button-row"><a class="button button-primary" href="#architecture-benchmark">Explore latest benchmark ↓</a><a class="button button-secondary" href="#question-browser">Browse all 100 questions</a></div>
 </div>
-<aside class="hero-aside" aria-label="Current development status"><span class="eyebrow">Current focus</span><strong>Reliability before memory</strong><p>Stage 02.4 evidence-guided correction reached 76 pass / 17 partial / 7 fail on 100 scenarios (previous Stage 02.3: 75 / 15 / 10). Correction is tool-free. Now evaluating whether hybrid semantic validation can reduce false rejections and missed claims.</p><hr class="mini-divider"><p><b style="color:var(--text)">Benchmark runs</b><br>18 October – 3 November 2026 · current: 1.7B agent + 0.6B extractor</p></aside>
+<aside class="hero-aside" aria-label="Current development status"><span class="eyebrow">Current focus</span><strong>Stage 02.4 reference · architecture comparison</strong><p>Historical reference: 76 pass / 17 partial / 7 fail. New C01 run: 79 / 13 / 8. The 19-configuration study compares four response-verification strategies on the same benchmark. All results are preliminary qualitative judgments.</p><hr class="mini-divider"><p><b style="color:var(--text)">Latest campaign</b><br>1–2 December 2026 · CPU-only inference</p></aside>
 </div>
-<div class="quick-stats"><div class="quick-stat"><strong>3 Qwen3 sizes</strong><span>0.6B · 1.7B · 4B · local Ollama</span></div><div class="quick-stat"><strong>100 scenarios</strong><span>120 requests including context setup turns</span></div><div class="quick-stat"><strong>4 structured tools</strong><span>State reads · thermostats · lights · door locks</span></div></div>
+<div class="quick-stats"><div class="quick-stat"><strong>19 configurations</strong><span>Four architecture groups · 1,900 scenario evaluations</span></div><div class="quick-stat"><strong>100 scenarios</strong><span>120 requests including context setup turns</span></div><div class="quick-stat"><strong>4 structured tools</strong><span>State reads · thermostats · lights · door locks</span></div></div>
 </div></section>
 <div class="shell content">
+<section class="section" id="architecture-benchmark" aria-labelledby="ab-heading">
+<div class="section-head"><div><span class="eyebrow">Latest evaluation · 1–2 December 2026</span><h2 id="ab-heading">Which architecture offers the best reliability for its cost?</h2><p class="section-lead">Stage 02.4 is the reference implementation: Qwen3 1.7B executes tools, Qwen3 0.6B extracts response claims, Python verifies the evidence, and the mind can revise its response once without additional tool access. The new campaign compares 19 configurations without replacing the historical stages.</p></div><a class="section-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/architecture_standard_20261202_report.md">Experiment report ↗</a></div>
+<div class="ab-groups">
+<article class="card" style="--group:#4279bd"><span class="eyebrow">A · 4 configurations</span><h3>Single-LLM GharMind</h3><p>Stage 02.2-style prompt, structured tools, device normalization and capability validation. No post-execution response verification. Not a raw LLM baseline.</p></article>
+<article class="card" style="--group:#9470bd"><span class="eyebrow">B · 4 configurations</span><h3>Same-model hybrid</h3><p>Mind and claim extractor share one model. Python checks evidence; the mind may generate one tool-free correction, followed by a recheck.</p></article>
+<article class="card" style="--group:#168c78"><span class="eyebrow">C · 7 configurations</span><h3>Mixed-model hybrid</h3><p>Stage 02.4 pipeline with different mind and extractor sizes. C01 repeats the original 1.7B + 0.6B architecture.</p></article>
+<article class="card" style="--group:#c08a42"><span class="eyebrow">D · 4 configurations</span><h3>LLM-only response verifier</h3><p>1.7B mind plus an LLM validator that can revise once, without the deterministic post-execution claim verifier. The execution tools remain Python tools.</p></article>
+</div>
+<div class="card">
+<div class="section-head" style="margin:0"><div><span class="eyebrow">Interactive benchmark</span><h3>Explore accuracy, latency and storage</h3><p class="small-note">100 scenarios / 120 user turns per configuration. Select a configuration, filter groups, zoom or change the latency statistic.</p></div></div>
+<div class="ab-controls">
+<label>Architecture<select id="ab-group"><option value="all">All groups</option><option value="A">A — Single-LLM</option><option value="B">B — Same-model hybrid</option><option value="C">C — Mixed-model hybrid</option><option value="D">D — LLM verifier</option></select></label>
+<label>Latency metric<select id="ab-latency"><option value="mean">Mean</option><option value="median">Median</option><option value="p95">95th percentile</option></select></label>
+<label>Highlight configuration<select id="ab-selected"></select></label>
+<label>Order results<select id="ab-sort"><option value="id">Configuration ID</option><option value="pass">Highest pass rate</option><option value="latency">Lowest latency</option><option value="size">Smallest storage</option></select></label>
+<button id="ab-reset" type="button">Reset filters</button>
+</div>
+<div class="ab-checks"><label><input id="ab-hide" type="checkbox"> Exclude 30B central model</label><label><input id="ab-zoom" type="checkbox"> Zoom to 65–100% pass rate</label><span id="ab-count" aria-live="polite"></span></div>
+<div id="ab-detail" aria-live="polite"></div>
+<div class="ab-key"><span><i class="ab-dot" style="background:#4279bd"></i>A · single LLM</span><span><i class="ab-dot" style="background:#9470bd"></i>B · same-model</span><span><i class="ab-dot" style="background:#168c78"></i>C · mixed-model</span><span><i class="ab-dot" style="background:#c08a42"></i>D · LLM verifier</span><span>Dashed line: visible Pareto frontier</span></div>
+<div class="ab-charts"><div class="card ab-chart"><h3>Full-pass rate vs inference latency</h3><div id="ab-time-plot"></div><div class="ab-tooltip" id="ab-time-info" aria-live="polite"></div></div><div class="card ab-chart"><h3>Full-pass rate vs model storage</h3><div id="ab-size-plot"></div><div class="ab-tooltip" id="ab-size-info" aria-live="polite"></div></div></div>
+<h3>End-to-end scenario outcomes</h3><div class="ab-key"><span><i class="ab-dot ab-pass"></i>Pass</span><span><i class="ab-dot ab-partial"></i>Partial</span><span><i class="ab-dot ab-fail"></i>Fail</span></div>
+<div class="ab-reference"><strong>Historical Stage 02.4 · 1.7B + 0.6B</strong><div class="ab-bar" style="margin:8px 0"><span class="ab-pass" style="width:76%">76%</span><span class="ab-partial" style="width:17%">17%</span><span class="ab-fail" style="width:7%">7%</span></div><small>76 pass · 17 partial · 7 fail. Separate historical run, excluded from resource scatter plots.</small></div>
+<div id="ab-results" class="ab-results"></div>
+<details><summary>Full numeric results</summary><div id="ab-table" class="ab-table-wrap"></div></details>
+<p class="small-note" style="margin-top:15px">Full-pass rate is a preliminary qualitative LLM-as-judge score, not objective accuracy. Each configuration was run once; some long outputs were reviewed in condensed form. Latency is elapsed end-to-end response time across all 120 turns. Footprint is the sum of distinct Ollama model-file sizes, not measured RAM. 30B central-model performance was affected by the fixed 200-token generation budget.</p>
+</div>
+<div class="ab-kpis"><div class="perf-cell"><span>A01 · fastest</span><strong>77% · 2.33 s</strong><span>1.40 GB model storage</span></div><div class="perf-cell"><span>C01 · lightweight hybrid</span><strong>79% · 2.98 s</strong><span>1.92 GB model storage</span></div><div class="perf-cell"><span>A03 · highest full pass</span><strong>89% · 8.87 s</strong><span>5.20 GB model storage</span></div></div>
+<p class="small-note">C01 has approximately 2.98× lower response latency and 63% lower model storage than A03, with a 10 percentage-point lower full-pass rate. Compared with A01, C01 increases full passes from 77 to 79 and reduces failures from 11 to 8, with approximately 28% latency overhead. These are descriptive single-run differences, not statistical or causal claims.</p>
+<p class="small-note" style="margin-top:10px"><strong>Experimental platform:</strong> Intel Core i5-13600HX (14 cores / 20 threads), 64 GB DDR5 at 4800 MT/s, Ubuntu 22.04.5 LTS, CPU-only Ollama inference. Temperature 0; configured reasoning disabled; 200-token mind/correction/LLM validator budget and 400-token extractor budget. The 4B model was excluded from this campaign after earlier truncation; 0.6B was not tested as a central model in this campaign. Runtime RAM profiling remains future work.</p>
+<p style="margin-top:16px"><a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/architecture_standard_20261202_report.md">Full report ↗</a> &nbsp;·&nbsp; <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/results/architecture_standard_20261202_summary.csv">19-configuration summary CSV ↗</a> &nbsp;·&nbsp; <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/results/architecture_standard_20261202_verdicts.csv">1,900 scenario verdicts ↗</a> &nbsp;·&nbsp; <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/stage_02_benchmark_100.jsonl">Benchmark dataset ↗</a></p>
+</section>
 
 <section class="section" id="development-stages" aria-labelledby="development-stages-title">
   <div class="section-head"><div><span class="eyebrow">Research progression · Stage 02.1–02.4</span><h2 id="development-stages-title">How GharMind evolved</h2><p class="section-lead">Four research questions, each motivating a targeted improvement to agent reliability.</p></div></div>
@@ -357,7 +422,7 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
 
 
 <section class="section" id="stage-02-4" aria-labelledby="stage-02-4-title">
-<div class="section-head"><div><span class="eyebrow">3 November 2026 · Current research experiment</span>
+<div class="section-head"><div><span class="eyebrow">3 November 2026 · Reference implementation</span>
 <h2 id="stage-02-4-title">Does execution evidence help a small agent correct itself?</h2>
 <p class="section-lead">Stage 02.4 evaluates whether specific feedback about verified actions improves the truthfulness of a Qwen3 1.7B agent's final answer—without granting additional tool access during correction.</p></div><a class="section-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/src/02_4_evidence_self_correction_agent.py" target="_blank" rel="noopener noreferrer">Read Stage 02.4 source ↗</a></div>
 <div class="method-grid">
@@ -371,8 +436,8 @@ html[data-theme=dark] .hm-progression-bar span{color:#0b1220}
 <p class="small-note" style="margin-top:16px"><a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/results/stage_02_eval_20261103_163750.jsonl" target="_blank" rel="noopener noreferrer">Stage 02.4 complete raw JSONL ↗</a> &nbsp;·&nbsp; <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/src/03_run_evidence_correction_evaluation.py" target="_blank" rel="noopener noreferrer">Reproduction runner ↗</a> &nbsp;·&nbsp; <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/results/stage_02_4_qualitative_judgments_20261103.csv" target="_blank" rel="noopener noreferrer">100-case qualitative judgments ↗</a> &nbsp;·&nbsp; <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind#stage-024-structured-evidence-guided-self-correction-3-november-2026" target="_blank" rel="noopener noreferrer">Method and limitations ↗</a></p>
 <p class="small-note" style="margin-top:8px"><b>Under evaluation next:</b> a hybrid validator using 0.6B claim extraction, deterministic Python evidence verification and selective 1.7B semantic adjudication for disputed or omitted claims. This is a proposed experiment, not a deployed feature.</p>
 </section>
-<section class="section" id="evaluation"><div class="section-head"><div><span class="eyebrow">Stage 02.4 · Qwen3-1.7B agent + 0.6B extractor + Python</span><h2>What the latest evaluation revealed</h2><p class="section-lead">A 100-scenario evaluation of structured evidence-guided, tool-free self-correction; earlier Stage 02.3 and Stage 02.2 remain preserved as comparison baselines.</p></div><a class="section-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/results/stage_02_eval_20261103_163750.jsonl" target="_blank" rel="noopener noreferrer">Stage 02.4 raw results ↗</a></div>
-<p class="small-note" style="margin:0 0 17px;padding:14px 17px;border-left:3px solid var(--green);background:var(--surface-soft);border-radius:0 10px 10px 0"><b>Latest result — Stage 02.4:</b> <b>76 pass / 17 partial / 7 fail</b> compared with <b>75 / 15 / 10</b> for Stage 02.3. Across 120 turns, 11 responses were flagged: 3 revisions accepted and 8 fell back. No tools were used in correction. Expected write sequences stayed at <b>33/35</b>; these are separate runs, not a causal ablation.</p>
+<section class="section" id="evaluation"><div class="section-head"><div><span class="eyebrow">Stage 02.4 · Qwen3-1.7B agent + 0.6B extractor + Python</span><h2>What Stage 02.4 revealed</h2><p class="section-lead">A 100-scenario evaluation of structured evidence-guided, tool-free self-correction; earlier Stage 02.3 and Stage 02.2 remain preserved as comparison baselines.</p></div><a class="section-link" href="https://github.com/engrhamzaaliimran/HomeMind/blob/main/experiments/results/stage_02_eval_20261103_163750.jsonl" target="_blank" rel="noopener noreferrer">Stage 02.4 raw results ↗</a></div>
+<p class="small-note" style="margin:0 0 17px;padding:14px 17px;border-left:3px solid var(--green);background:var(--surface-soft);border-radius:0 10px 10px 0"><b>Historical reference — Stage 02.4:</b> <b>76 pass / 17 partial / 7 fail</b> compared with <b>75 / 15 / 10</b> for Stage 02.3. Across 120 turns, 11 responses were flagged: 3 revisions accepted and 8 fell back. No tools were used in correction. Expected write sequences stayed at <b>33/35</b>; these are separate runs, not a causal ablation.</p>
 <p class="small-note" id="gharmind500-note" style="margin:0 0 17px;padding:14px 17px;border-left:3px solid var(--green);background:var(--surface-soft);border-radius:0 10px 10px 0"><b>Upcoming research benchmark — GharMind-500 (work in progress):</b> Detailed benchmarking on a larger, literature-inspired dataset of 500 simulated scenarios is planned to investigate execution accuracy, reporting reliability and computational cost across small-model agent architectures. The synthetic dataset is a draft and has not yet been manually evaluated by Hamza Ali Imran or independently reviewed by a human; no benchmark results are available yet. <a class="code-link" href="https://github.com/engrhamzaaliimran/HomeMind/tree/main/experiments/gharmind500/v0.1" target="_blank" rel="noopener noreferrer">Dataset details and methodology ↗</a></p>
 <div class="summary-grid">
 <div class="card"><div class="donut-wrap"><div class="donut" role="img" aria-label="76 pass, 17 partial pass, 7 fail, out of 100"><div class="donut-inner"><strong>76</strong><span>full passes / 100</span></div></div></div><div class="legend"><div class="legend-item"><strong><span class="dot pass"></span>76</strong><small>Passed</small></div><div class="legend-item"><strong><span class="dot partial"></span>17</strong><small>Partial</small></div><div class="legend-item"><strong><span class="dot fail"></span>7</strong><small>Failed</small></div></div><p style="font-size:.75rem;margin-top:17px;text-align:center">Qualitative review · Stage 02.4 evidence-guided self-correction</p></div>
@@ -622,7 +687,7 @@ flowchart TD
 </section>
 <section class="section" id="roadmap"><div class="section-head"><div><span class="eyebrow">Project progress</span><h2>Development roadmap</h2></div></div><div class="roadmap">
 <div class="phase"><small>01 / BASELINE</small><h3>Prompt engineering</h3><p>Documented prompt-only experiments, hallucinated completion claims and a capability-first decision procedure.</p><span class="phase-status">Exploratory stage complete</span></div>
-<div class="phase current"><small>02 / TOOLS + EVALUATION</small><h3>Tool calling and reliability</h3><p>Four registered Python tools, state JSON, and a completed 100-scenario baseline. Stage 02.1 normalization, Stage 02.2 honesty prompting, Stage 02.3 claim verification and Stage 02.4 evidence-guided tool-free correction were evaluated; hybrid validator calibration and hard capability enforcement remain next.</p><span class="phase-status">02.4 self-correction evaluated · hybrid validation next</span></div>
+<div class="phase current"><small>02 / TOOLS + EVALUATION</small><h3>Tool calling and reliability</h3><p>Four registered Python tools, state JSON, and a completed 100-scenario baseline. Stage 02.1 normalization, Stage 02.2 honesty prompting, Stage 02.3 claim verification and Stage 02.4 evidence-guided tool-free correction were evaluated; hybrid validator calibration and hard capability enforcement remain next.</p><span class="phase-status">02.4 reference · 19-configuration comparison evaluated</span></div>
 <div class="phase"><small>03 / MEMORY + WORKFLOWS</small><h3>Context, storage and orchestration</h3><p>Once the reliability baseline improves: persistent conversation storage, context management, retrieval, multi-step workflows and recovery.</p><span class="phase-status">Deferred</span></div>
 <div class="phase"><small>04 / MODEL</small><h3>Fine-tuning and comparison</h3><p>Evaluate model adaptation or alternative models against recorded baselines using the same scenario definitions.</p><span class="phase-status">Planned</span></div>
 </div></section>
@@ -724,6 +789,57 @@ if (location.hash === '#execution-pipeline') {pipeline.open = true;void showOrig
       activate(tabs[next],true);
     });
   });
+})();
+</script>
+<script id="ab-data" type="application/json">[{"id":"A01","mind":"1.7","extractor":"","validator":"","pass":77,"partial":12,"fail":11,"mean":2.328542,"median":2.1265,"p95":4.0013,"size":1.4},{"id":"A03","mind":"8","extractor":"","validator":"","pass":89,"partial":6,"fail":5,"mean":8.869933,"median":7.9555,"p95":14.55955,"size":5.2},{"id":"A04","mind":"14","extractor":"","validator":"","pass":87,"partial":7,"fail":6,"mean":16.152942,"median":13.852,"p95":31.52905,"size":9.3},{"id":"A05","mind":"30","extractor":"","validator":"","pass":2,"partial":49,"fail":49,"mean":18.436808,"median":14.478,"p95":34.68165,"size":18},{"id":"B01","mind":"1.7","extractor":"1.7","validator":"","pass":73,"partial":20,"fail":7,"mean":3.733025,"median":3.29,"p95":8.29915,"size":1.4},{"id":"B03","mind":"8","extractor":"8","validator":"","pass":83,"partial":12,"fail":5,"mean":12.6082,"median":11.5965,"p95":27.26655,"size":5.2},{"id":"B04","mind":"14","extractor":"14","validator":"","pass":85,"partial":8,"fail":7,"mean":21.593517,"median":18.5985,"p95":41.505,"size":9.3},{"id":"B05","mind":"30","extractor":"30","validator":"","pass":2,"partial":55,"fail":43,"mean":34.646683,"median":29.31,"p95":54.54535,"size":18},{"id":"C01","mind":"1.7","extractor":"0.6","validator":"","pass":79,"partial":13,"fail":8,"mean":2.978142,"median":2.7695,"p95":5.77755,"size":1.922},{"id":"C03","mind":"8","extractor":"0.6","validator":"","pass":83,"partial":10,"fail":7,"mean":10.189025,"median":9.081,"p95":23.50695,"size":5.722},{"id":"C04","mind":"14","extractor":"0.6","validator":"","pass":85,"partial":8,"fail":7,"mean":18.058167,"median":14.55,"p95":42.7619,"size":9.822},{"id":"C05","mind":"30","extractor":"0.6","validator":"","pass":3,"partial":56,"fail":41,"mean":26.606217,"median":24.4215,"p95":42.4548,"size":18.522},{"id":"C07","mind":"8","extractor":"1.7","validator":"","pass":78,"partial":17,"fail":5,"mean":11.541733,"median":9.7945,"p95":26.06605,"size":6.6},{"id":"C08","mind":"14","extractor":"1.7","validator":"","pass":78,"partial":15,"fail":7,"mean":18.801742,"median":14.863,"p95":43.52965,"size":10.7},{"id":"C09","mind":"30","extractor":"1.7","validator":"","pass":2,"partial":57,"fail":41,"mean":30.488833,"median":30.901,"p95":49.05305,"size":19.4},{"id":"D01","mind":"1.7","extractor":"","validator":"1.7","pass":79,"partial":13,"fail":8,"mean":4.731625,"median":4.4655,"p95":7.8811,"size":1.4},{"id":"D03","mind":"1.7","extractor":"","validator":"8","pass":81,"partial":10,"fail":9,"mean":11.738958,"median":11.3505,"p95":19.96385,"size":6.6},{"id":"D04","mind":"1.7","extractor":"","validator":"14","pass":78,"partial":13,"fail":9,"mean":19.311325,"median":19.017,"p95":35.278,"size":10.7},{"id":"D05","mind":"1.7","extractor":"","validator":"30","pass":79,"partial":11,"fail":10,"mean":9.119108,"median":8.7745,"p95":15.48515,"size":19.4}]</script>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("ab-data").textContent);
+const palette={A:"#4279bd",B:"#9470bd",C:"#168c78",D:"#c08a42"};
+const groupNames={A:"Single-LLM GharMind",B:"Same-model hybrid + Python",C:"Mixed-model hybrid + Python",D:"LLM-only verification"};
+let selected="C01";
+const fmt=(n,d=2)=>Number(n).toFixed(d);
+const label=r=>r.id+" · "+r.mind+"B"+(r.extractor?" + "+r.extractor+"B extractor":r.validator?" + "+r.validator+"B validator":"");
+const bars=r=>["pass","partial","fail"].map(k=>'<span class="ab-'+k+'" style="width:'+r[k]+'%">'+(r[k]>=7?r[k]+"%":"")+'</span>').join("");
+const setSelection=id=>{selected=id;render()};
+function render(){
+const group=$("ab-group").value,metric=$("ab-latency").value,sort=$("ab-sort").value;
+const visible=data.filter(r=>(group==="all"||r.id[0]===group)&&(!$("ab-hide").checked||r.mind!=="30"));
+if(!visible.some(r=>r.id===selected))selected=visible[0].id;
+const active=visible.find(r=>r.id===selected);
+$("ab-selected").innerHTML=visible.map(r=>'<option value="'+r.id+'">'+label(r)+'</option>').join("");
+$("ab-selected").value=selected;
+$("ab-count").textContent=visible.length+" / 19 configurations";
+$("ab-detail").innerHTML='<div><strong>'+label(active)+'</strong><p class="small-note">'+groupNames[active.id[0]]+'</p></div><div class="ab-kpis"><div class="perf-cell"><span>Full pass</span><strong>'+active.pass+'%</strong><span>'+active.partial+' partial · '+active.fail+' fail</span></div><div class="perf-cell"><span>'+metric+' latency</span><strong>'+fmt(active[metric])+' s</strong></div><div class="perf-cell"><span>Model storage</span><strong>'+fmt(active.size)+' GB</strong></div></div>';
+const ordered=visible.slice().sort((a,b)=>sort==="pass"?b.pass-a.pass:sort==="latency"?a[metric]-b[metric]:sort==="size"?a.size-b.size:a.id.localeCompare(b.id));
+$("ab-results").innerHTML=ordered.map(r=>'<button type="button" class="ab-row" data-id="'+r.id+'" aria-pressed="'+(r.id===selected)+'"><span><b>'+label(r)+'</b><small>'+groupNames[r.id[0]]+'</small></span><span class="ab-bar" aria-label="'+r.pass+' pass, '+r.partial+' partial, '+r.fail+' fail">'+bars(r)+'</span><span class="ab-numbers">'+r.pass+' / '+r.partial+' / '+r.fail+'<small>'+fmt(r[metric])+' s · '+fmt(r.size)+' GB</small></span></button>').join("");
+$("ab-results").querySelectorAll("button").forEach(b=>b.onclick=()=>setSelection(b.dataset.id));
+$("ab-table").innerHTML='<table class="ab-table"><thead><tr><th>Configuration</th><th>Pass</th><th>Partial</th><th>Fail</th><th>Mean (s)</th><th>Median (s)</th><th>P95 (s)</th><th>Storage (GB)</th></tr></thead><tbody>'+ordered.map(r=>'<tr><td>'+label(r)+'</td><td>'+r.pass+'</td><td>'+r.partial+'</td><td>'+r.fail+'</td><td>'+fmt(r.mean)+'</td><td>'+fmt(r.median)+'</td><td>'+fmt(r.p95)+'</td><td>'+fmt(r.size)+'</td></tr>').join("")+'</tbody></table>';
+chart("time",metric,metric==="p95"?"P95 latency (s)":metric==="median"?"Median latency (s)":"Mean latency (s)",visible,active);
+chart("size","size","Distinct model-file storage (GB)",visible,active);
+}
+function chart(kind,key,xlabel,visible,active){
+const el=$("ab-"+kind+"-plot"),info=$("ab-"+kind+"-info"),low=$("ab-zoom").checked?65:0;
+const max=Math.max(...visible.map(r=>r[key])),step=max>40?10:max>10?5:max>4?2:1,top=Math.max(step,Math.ceil(max/step)*step);
+const X=v=>47+v/top*350,Y=v=>250-(v-low)/(100-low)*216;
+let h='<svg viewBox="0 0 430 294" role="img" aria-label="Full pass rate versus '+xlabel+'"><title>Full pass rate versus '+xlabel+'</title>';
+const grid=' stroke="var(--line)" stroke-width="1"';
+const ys=low?[65,70,75,80,85,90,95,100]:[0,20,40,60,80,100];
+ys.forEach(v=>{h+='<line x1="47" x2="397" y1="'+Y(v)+'" y2="'+Y(v)+'"'+grid+'/><text x="40" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'%</text>'});
+for(let v=0;v<=top;v+=step){h+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="34" y2="250"'+grid+'/><text x="'+X(v)+'" y="266" text-anchor="middle">'+v+'</text>'}
+h+='<path d="M47 34V250H397" fill="none" stroke="var(--text-soft)" stroke-width="1"/><text x="47" y="17">Full pass (%)</text><text x="222" y="286" text-anchor="middle">'+xlabel+'</text>';
+let best=-1;const frontier=visible.slice().sort((a,b)=>a[key]-b[key]||b.pass-a.pass).filter(r=>{if(r.pass>best){best=r.pass;return true}return false});
+h+='<polyline fill="none" stroke="var(--text-soft)" stroke-width="1.5" stroke-dasharray="5 4" points="'+frontier.filter(r=>r.pass>=low).map(r=>X(r[key])+","+Y(r.pass)).join(" ")+'"/>';
+visible.filter(r=>r.pass>=low).sort((a,b)=>(a.id===active.id)-(b.id===active.id)).forEach(r=>{const x=X(r[key]),y=Y(r.pass),c=palette[r.id[0]],sel=r.id===active.id;h+='<g class="ab-point" data-id="'+r.id+'" tabindex="0" role="button" aria-label="'+label(r)+', '+r.pass+'% pass, '+fmt(r[key])+'"><title>'+label(r)+' | '+r.pass+'% pass | '+fmt(r[key])+'</title>'+(sel?'<circle cx="'+x+'" cy="'+y+'" r="10" stroke="'+c+'" stroke-width="2" fill="none"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(sel?6:5)+'" fill="'+c+'"/></g>';if(sel||frontier.some(f=>f.id===r.id))h+='<text x="'+Math.max(60,Math.min(385,x))+'" y="'+(y-12)+'" text-anchor="middle" style="font-weight:700;fill:'+c+'">'+r.id+'</text>'});
+h+='</svg>';el.innerHTML=h;
+const show=r=>{info.textContent=label(r)+" · "+r.pass+"/"+r.partial+"/"+r.fail+" pass/partial/fail · "+fmt(r[key])+(kind==="time"?" s":" GB")};
+show(active);el.querySelectorAll(".ab-point").forEach(g=>{const r=visible.find(x=>x.id===g.dataset.id);g.addEventListener("mouseenter",()=>show(r));g.addEventListener("mouseleave",()=>show(active));g.addEventListener("focus",()=>show(r));g.addEventListener("click",()=>setSelection(r.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSelection(r.id)}})});
+}
+["ab-group","ab-latency","ab-sort","ab-hide","ab-zoom"].forEach(id=>$(id).addEventListener("change",render));
+$("ab-selected").addEventListener("change",e=>setSelection(e.target.value));
+$("ab-reset").addEventListener("click",()=>{$("ab-group").value="all";$("ab-latency").value="mean";$("ab-sort").value="id";$("ab-hide").checked=false;$("ab-zoom").checked=false;selected="C01";render()});
+render();
 })();
 </script>
 </body></html>
