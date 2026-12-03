@@ -83,7 +83,7 @@
 <a href="#research">Research</a>
 <a href="#publications">Publications</a>
 <a href="#experience">Experience</a>
-<a href="#practice-projects">Projects</a>
+<a href="#practice-projects">GenAI Projects</a>
 <a href="#writing">Blogs</a>
 <a href="#teaching">Teaching</a>
 <a href="#open-work">Open work</a>
@@ -105,7 +105,7 @@
 <a href="#research">Research</a>
 <a href="#publications">Publications</a>
 <a href="#experience">Experience</a>
-<a href="#practice-projects">Projects</a>
+<a href="#practice-projects">GenAI Projects</a>
 <a href="#teaching">Teaching</a>
 <a href="#open-work">Open work</a>
 <a href="events.html">Events</a>
@@ -532,15 +532,37 @@
 <div class="shell">
 <div class="section-heading reveal">
 <div>
-<span class="kicker">Practice projects</span>
+<span class="kicker">GenAI projects</span>
 <h2>Applied AI systems built to test design choices end to end.</h2>
 </div>
-<p>Independent projects using fictional data to practise system design, evaluation, and technical communication.</p>
+<p>Independent applied Generative AI projects exploring local agents, retrieval, knowledge graphs, and reproducible system evaluation.</p>
 </div>
 <div class="practice-project-grid">
+<article class="practice-project-card reveal" id="explore-19">
+<div class="practice-project-topline">
+<span class="project-number">01 · Evaluated · In progress</span>
+<span class="project-status project-status-progress">Agentic AI</span>
+</div>
+<h3>GharMind: reliable, resource-efficient agentic AI</h3>
+<p>Independent research into how prompt engineering, structured tool execution and evidence-guided self-correction improve small local LLM agents. GharMind operates a simulated smart home using Ollama, LangChain and Python. Its Stage 02.4 reference architecture combines a 1.7B Mind (primary LLM), a 0.6B Extractor (claim extraction model) and a deterministic Python Verifier.</p>
+<p>The December 2026 experiments compare 29 configuration runs across Qwen3, Granite and Llama. Controlled prompt ablations improved full-pass rates across all four tested Minds (+3 to +11 percentage points). The engineered Qwen3 8B configuration reached 89%; the lightweight Stage 02.4 reference reached 79% at 2.98 s mean latency.</p>
+<div aria-label="GharMind progress highlights" class="practice-metrics">
+<span><strong>29</strong> configuration runs</span>
+<span><strong>2,900</strong> scenario evaluations</span>
+<span><strong>89%</strong> highest full-pass rate</span>
+<span><strong>1.92 GB</strong> reference model storage</span>
+</div>
+<p style="font-size:.82rem;margin:10px 0">Preliminary GPT-6.2 qualitative judgments on 100 unique scenarios; December judgments are not manually validated. Model storage is not measured RAM. Raw execution traces, source snapshots and reading guides are publicly available.</p>
+<div class="tag-row"><span>Agentic AI</span><span>Tool calling</span><span>Prompt ablation</span><span>Self-correction</span><span>Cross-model evaluation</span><span>CPU-only inference</span></div>
+<div class="practice-links">
+<a class="button button-primary" href="homemind.html">Explore project &amp; results <span aria-hidden="true">→</span></a>
+<a class="text-link" href="https://github.com/engrhamzaaliimran/HomeMind" rel="noopener noreferrer" target="_blank">GitHub <span>↗</span></a>
+<a class="text-link" href="https://github.com/engrhamzaaliimran/HomeMind/tree/main/experiments/results/december_2026_raw" rel="noopener noreferrer" target="_blank">Raw benchmark data <span>↗</span></a>
+</div>
+</article>
 <article class="practice-project-card reveal" id="explore-16">
 <div class="practice-project-topline">
-<span class="project-number">01 · Completed baseline</span>
+<span class="project-number">02 · Completed baseline</span>
 <span class="project-status">Traditional RAG</span>
 </div>
 <h3>FakeCompanyABC: evaluated retrieval before generation</h3>
@@ -558,7 +580,7 @@
 </article>
 <article class="practice-project-card reveal" id="explore-17">
 <div class="practice-project-topline">
-<span class="project-number">02 · Work in progress</span>
+<span class="project-number">03 · Work in progress</span>
 <span class="project-status project-status-progress">GraphRAG</span>
 </div>
 <h3>FakeCompanyABC: constructing a validated policy graph</h3>
@@ -573,26 +595,6 @@
 <a class="button button-primary" href="graphrag.html">View project details <span aria-hidden="true">→</span></a>
 <a class="text-link" href="gliner_entity_validation.html">Entity viewer <span>↗</span></a>
 <a class="text-link" href="relation_candidates_inspector.html">Relation viewer <span>↗</span></a>
-</div>
-</article>
-<article class="practice-project-card reveal" id="explore-19">
-<div class="practice-project-topline">
-<span class="project-number">03 · Evaluated · In progress</span>
-<span class="project-status project-status-progress">Agentic AI</span>
-</div>
-<h3>GharMind: agentic AI and evidence-guided self-correction</h3>
-<p style="font-size:.82rem;margin:5px 0 10px"><a href="homemind.html#naming-history">Previously HomeMind — about the rename ↗</a></p>
-<p>Independent local agentic-AI research with Qwen3, LangChain, Ollama and simulated smart-home controls. Current Stage 02.4 studies <strong>evidence-guided self-correction</strong>: a 0.6B model extracts claims, Python verifies execution evidence, and the 1.7B main LLM revises unsupported answers <strong>without extra tool access</strong>. On 100 scenarios: 76 full passes, 17 partial, 7 failures (Stage 02.3: 75/15/10). This is a preliminary between-run comparison, not proof of causal improvement.</p>
-<div aria-label="GharMind progress highlights" class="practice-metrics">
-<span><strong>02.4</strong> self-correction study</span>
-<span><strong>76 / 100</strong> qualitative full passes</span>
-<span><strong>33 / 35</strong> verified write sequences</span>
-<span><strong>100</strong> isolated test scenarios</span>
-</div>
-<div class="tag-row"><span>Qwen3 1.7B + 0.6B</span><span>Evidence-guided correction</span><span>Python verification</span><span>Ollama</span><span>LangChain</span><span>LLM-as-judge</span></div>
-<div class="practice-links">
-<a class="button button-primary" href="homemind.html#stage-02-4">Explore self-correction results <span aria-hidden="true">→</span></a>
-<a class="text-link" href="https://github.com/engrhamzaaliimran/HomeMind" rel="noopener noreferrer" target="_blank">GitHub <span>↗</span></a>
 </div>
 </article>
 <article class="practice-project-card reveal" id="explore-18">
@@ -782,7 +784,7 @@
   <h2 id="genai-announcement-title">Hi! I'm building in Generative AI, too.</h2>
   <p>Alongside my sensor AI research, I’m developing hands-on <strong>LLM agents, RAG and GraphRAG</strong> systems. Curious what I’m working on?</p>
   <div class="genai-announcement-projects" aria-label="Featured Generative AI projects">
-    <a href="homemind.html"><span class="genai-project-icon" aria-hidden="true">⌘</span><span><strong>GharMind</strong><small>Previously HomeMind · Local LLM agent</small></span><span aria-hidden="true">↗</span></a>
+    <a href="homemind.html"><span class="genai-project-icon" aria-hidden="true">⌘</span><span><strong>GharMind</strong><small>Evidence-guided agents · 29 benchmark runs</small></span><span aria-hidden="true">↗</span></a>
     <a href="graphrag.html"><span class="genai-project-icon" aria-hidden="true">◇</span><span><strong>GraphRAG</strong><small>Entity and relationship discovery</small></span><span aria-hidden="true">↗</span></a>
     <a href="traditional-rag.html"><span class="genai-project-icon" aria-hidden="true">▤</span><span><strong>Evaluated RAG</strong><small>Local retrieval &amp; grounded generation</small></span><span aria-hidden="true">↗</span></a>
   </div>
